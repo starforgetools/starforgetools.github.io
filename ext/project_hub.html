@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Hub for SketchUp | Starforge</title>
+<meta name="description" content="Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.">
+<link rel="icon" href="../img/emblem_64.png">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+/* The original Starforge site's palette (archive_v1): dark by default, a
+   light theme, Auto follows the system; the viewer's choice is remembered. */
+:root{
+  --bg:#07121F; --surface:#0D1B2A; --surface-2:#12283C; --line:#1E3A54;
+  --text:#EAF2FA; --muted:#8AA6BF; --dim:#5B7691;
+  --accent:#16A9E6; --accent-ink:#04121d; --hot:#FF4A4A;
+  --grid:rgba(30,58,84,.45); --shadow:0 22px 60px -28px rgba(0,0,0,.75);
+  --tile:#EEF4FA; --shot:#C9CDD2;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#F7F9FB; --line:#D7DEE5;
+  --text:#18212B; --muted:#536170; --dim:#8494A2;
+  --accent:#0E7CC0; --accent-ink:#FFFFFF; --hot:#E23838;
+  --grid:rgba(150,170,188,.28); --shadow:0 12px 30px -18px rgba(20,40,60,.22); --tile:#F1F5F9;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme]){
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#F7F9FB; --line:#D7DEE5;
+  --text:#18212B; --muted:#536170; --dim:#8494A2;
+  --accent:#0E7CC0; --accent-ink:#FFFFFF; --hot:#E23838;
+  --grid:rgba(150,170,188,.28); --shadow:0 12px 30px -18px rgba(20,40,60,.22); --tile:#F1F5F9;
+}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+             linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand img{width:44px;height:44px;border-radius:10px}
+header.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
+header.top nav a:hover{color:var(--text)}
+.themes{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip{font:11px var(--mono);letter-spacing:.03em;color:var(--dim);background:none;border:0;cursor:pointer;padding:5px 9px;border-radius:999px}
+.chip[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent)}
+.eyebrow{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.intro{padding:52px 0 10px}
+.intro h1{margin:16px 0 10px;font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.022em;line-height:1.05}
+.intro p{margin:0;color:var(--muted);max-width:58ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding:30px 0 56px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card .shot{aspect-ratio:2/1;background:var(--shot);overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover}
+.card .head{display:flex;align-items:flex-end;gap:12px;padding:0 18px;height:30px}
+.tile{display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:14px;flex:0 0 auto}
+.card .tile{width:60px;height:60px;margin-top:-34px}
+.tile img{width:76%;height:76%}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:10px 18px 18px;flex:1}
+.cat{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.card h2 a{color:var(--text);text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.card .foot{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.meta{font:13px var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.card .foot .btn{margin-left:auto}
+.btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 14.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.97);box-shadow:inset 0 0 0 999px rgba(0,0,0,.1)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+.ext-hero{padding:26px 0 8px}
+.back{display:inline-block;margin-bottom:22px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.ext-hero .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.big-tile{width:116px;height:116px;border-radius:26px}
+.ext-hero h1{margin:10px 0 8px;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.022em;line-height:1.05}
+.ext-hero .lead{margin:0;color:var(--muted);max-width:62ch}
+.ext-hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.note{font-size:13px;color:var(--dim)}
+.gallery{padding:26px 0 0}
+.gallery .main{background:var(--shot);border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:2/1}
+.gallery .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 128px;padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;aspect-ratio:2/1;overflow:hidden;opacity:.65}
+.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding-bottom:30px}
+.glance{position:sticky;top:86px;margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.glance h2{margin:0 0 8px;font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;text-align:right}
+.glance ol{padding-left:20px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.glance ol li{margin:4px 0}
+section.doc{padding:4px 0 6px;max-width:740px}
+section.doc h2{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:36px 0 8px}
+section.doc h3{font-size:16.5px;margin:22px 0 6px}
+section.doc ul,section.doc ol{padding-left:22px;margin:6px 0}
+section.doc li{margin:3px 0}
+.film{position:relative;display:block;margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.film img{width:100%;height:100%;object-fit:cover}
+.film .play{position:absolute;right:16px;bottom:14px;width:60px;height:60px;border-radius:50%;background:var(--accent)}
+.film .play::after{content:"";position:absolute;left:24px;top:18px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--accent-ink)}
+.film .yt{position:absolute;left:14px;bottom:12px;font:600 12px var(--mono);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:6px}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font-size:13.5px;color:var(--dim);background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer a{color:var(--muted)}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.glance{position:static}.big-tile{width:88px;height:88px;border-radius:20px}}
+@media (max-width:640px){header.top nav a{display:none}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../img/emblem_128.png" alt="">Starforge</a>
+<nav><a href="../index.html">Extensions</a><a href="https://github.com/starforgetools/starforge-extensions/releases">Downloads</a><a href="https://github.com/starforgetools">GitHub</a>
+<span class="themes" role="group" aria-label="Theme"><button class="chip" data-t="auto">Auto</button><button class="chip" data-t="dark">Dark</button><button class="chip" data-t="light">Light</button></span></nav>
+</div></header>
+<div class="wrap"><div class="ext-hero">
+<a class="back" href="../index.html">&larr; All extensions</a>
+<div class="row"><span class="tile big-tile"><img src="../img/project_hub/icon.png" alt="Project Hub emblem" width="87" height="87"></span>
+<div><span class="eyebrow">Project</span><h1>Project Hub</h1><p class="lead">Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.</p></div></div>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.5/phb_project_hub_v1.0.5.rbz" download>Download Project Hub 1.0.5</a>
+<span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
+</div></div>
+<main class="wrap">
+<div class="gallery"><div class="main"><img src="../img/project_hub/00.webp" alt="all phases overview" width="1280" height="640"></div>
+<div class="thumbs"><button type="button" data-full="../img/project_hub/00.webp" aria-current="true" aria-label="Picture 1"><img src="../img/project_hub/00.webp" alt="all phases overview" loading="lazy"></button><button type="button" data-full="../img/project_hub/01.webp" aria-current="false" aria-label="Picture 2"><img src="../img/project_hub/01.webp" alt="color by phase" loading="lazy"></button><button type="button" data-full="../img/project_hub/02.webp" aria-current="false" aria-label="Picture 3"><img src="../img/project_hub/02.webp" alt="timeline step3" loading="lazy"></button><button type="button" data-full="../img/project_hub/03.webp" aria-current="false" aria-label="Picture 4"><img src="../img/project_hub/03.webp" alt="show unassigned" loading="lazy"></button><button type="button" data-full="../img/project_hub/04.webp" aria-current="false" aria-label="Picture 5"><img src="../img/project_hub/04.webp" alt="design options" loading="lazy"></button><button type="button" data-full="../img/project_hub/05.webp" aria-current="false" aria-label="Picture 6"><img src="../img/project_hub/05.webp" alt="option switched" loading="lazy"></button><button type="button" data-full="../img/project_hub/06.webp" aria-current="false" aria-label="Picture 7"><img src="../img/project_hub/06.webp" alt="xref attached" loading="lazy"></button><button type="button" data-full="../img/project_hub/07.webp" aria-current="false" aria-label="Picture 8"><img src="../img/project_hub/07.webp" alt="phase scenes" loading="lazy"></button></div></div>
+<div class="cols"><div>
+
+<section class="doc" id="description"><h2>What it does</h2><p>Complete project management for SketchUp.</p>
+<h3>🏠 Home Dashboard</h3>
+<ul>
+<li>Project status at a glance: assigned/unassigned phases, option sets, loaded/missing references</li>
+<li>Alerts for unassigned entities and missing references</li>
+<li>Quick action buttons</li>
+</ul>
+<h3>🏗️ Construction Phasing</h3>
+<ul>
+<li>5 default phases: Existing, Demolition, New Construction, Renovation, Future</li>
+<li>Color by Phase visualization, applied through the whole object so it shows on materialled models</li>
+<li>Timeline slider with auto-play, by phase order or by calendar date</li>
+<li>Schedule table: start date, end date, duration and cost per phase</li>
+<li>Gantt view of the phases, with a marker on today</li>
+<li>Show Unassigned Only to find untracked geometry</li>
+<li>Phase scenes for presentations</li>
+<li>Cost summary with chart</li>
+<li>CSV import/export for schedule integration</li>
+</ul>
+<h3>🔀 Design Options</h3>
+<ul>
+<li><strong>Option Sets</strong> with mutually-exclusive alternatives</li>
+<li>Radio-button model: only one option active at a time</li>
+<li>Compare modes: Cycle, Overlay, A/B Flip, Side-by-Side</li>
+<li>Finalize with preview of what gets deleted</li>
+</ul>
+<h3>📎 External References (XREF)</h3>
+<ul>
+<li>Attach external .skp files as live components</li>
+<li>Color-coded status: green=Loaded, yellow=Modified, red=Missing</li>
+<li>Auto-reload with configurable polling</li>
+<li>Lock, Pin, batch operations</li>
+<li>Path management with relative/absolute conversion</li>
+<li>Search paths for missing file repair</li>
+</ul>
+<h3>✨ Quality</h3>
+<ul>
+<li>Interactive demo</li>
+<li>Comprehensive help documentation</li>
+</ul>
+<h3>🔧 Toolbar</h3>
+<p>4 buttons: Phase View, Toggle Option, Reload References, Panel.</p></section>
+<section class="doc" id="new"><h2>New in v1.0.5</h2><ul>
+<li>Buttons in the panel no longer change colour when the cursor passes over them, which read as a flicker; pressing one now shades it briefly instead, and keyboard focus shows a ring</li>
+<li>The toolbar comes back where the user left it, or hidden if they closed it, instead of being shown again on every start</li>
+<li>Remove Phase Scenes asks before removing, in the panel</li>
+<li>Equal actions (Show All and Show Unassigned, Export and Import CSV) look alike; only the action a section is for is blue, and red is kept for removing</li>
+</ul>
+<p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
+</div>
+<aside class="glance"><h2>At a glance</h2>
+<dl class="facts">
+<div><dt>Version</dt><dd>1.0.5</dd></div>
+<div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
+<div><dt>System</dt><dd>Windows</dd></div>
+<div><dt>Price</dt><dd><strong>Free</strong></dd></div>
+</dl>
+<h2 style="margin-top:18px">Install</h2>
+<ol><li>Download the .rbz.</li>
+<li>SketchUp: <strong>Extensions &gt; Extension Manager &gt; Install Extension</strong>.</li>
+<li>Pick the file. The toolbar appears.</li></ol>
+</aside></div>
+</main>
+<script>
+document.querySelectorAll('.thumbs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var main=document.querySelector('.gallery .main img');
+    main.src=b.dataset.full; main.alt=b.querySelector('img').alt;
+    document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-current','false')});
+    b.setAttribute('aria-current','true');
+  });
+});
+</script>
+<footer><div class="wrap">
+<span>&copy; 2026 Starforge. Extensions for SketchUp.</span>
+<a href="https://github.com/starforgetools">GitHub</a><a href="https://extensions.sketchup.com/search/?q=star%20F.">Extension Warehouse</a>
+<span>Not affiliated with Trimble Inc.</span>
+</div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function paint(){document.querySelectorAll('.chip').forEach(function(c){
+    c.setAttribute('aria-pressed',String(c.dataset.t===(root.dataset.theme||'auto')));});}
+  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
+    var t=c.dataset.t;
+    if(t==='auto') delete root.dataset.theme; else root.dataset.theme=t;
+    try{ if(t==='auto') localStorage.removeItem('sf-theme'); else localStorage.setItem('sf-theme',t); }catch(e){}
+    paint();};});
+  paint();
+})();
+</script>
+</body></html>
