@@ -127,7 +127,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/project_hub/icon.png" alt="Project Hub emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Project</span><h1>Project Hub</h1><p class="lead">Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.5/phb_project_hub_v1.0.5.rbz" download>Download Project Hub 1.0.5</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.6/phb_project_hub_v1.0.6.rbz" download>Download Project Hub 1.0.6</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -177,17 +177,15 @@ footer a{color:var(--muted)}
 </ul>
 <h3>🔧 Toolbar</h3>
 <p>4 buttons: Phase View, Toggle Option, Reload References, Panel.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.5</h2><ul>
-<li>Buttons in the panel no longer change colour when the cursor passes over them, which read as a flicker; pressing one now shades it briefly instead, and keyboard focus shows a ring</li>
-<li>The toolbar comes back where the user left it, or hidden if they closed it, instead of being shown again on every start</li>
-<li>Remove Phase Scenes asks before removing, in the panel</li>
-<li>Equal actions (Show All and Show Unassigned, Export and Import CSV) look alike; only the action a section is for is blue, and red is kept for removing</li>
+<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
+<li>Fixed: a reference file's name was put into the notification as HTML, so a file named like a script tag could run code; names are escaped now, and so is the active design option's name in the Options tab</li>
+<li>Reference actions in the panel pass the reference id safely, whatever characters it holds</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.5</dd></div>
+<div><dt>Version</dt><dd>1.0.6</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>
