@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starforgetools.github.io/sitemap.xml
