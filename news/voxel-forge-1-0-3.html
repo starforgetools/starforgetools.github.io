@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel Forge 1.0.3 released | Starforge</title>
+<meta name="description" content="Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.">
+<link rel="canonical" href="https://starforgetools.github.io/news/voxel-forge-1-0-3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Starforge">
+<meta property="og:title" content="Voxel Forge 1.0.3 released | Starforge">
+<meta property="og:description" content="Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.">
+<meta property="og:url" content="https://starforgetools.github.io/news/voxel-forge-1-0-3.html">
+<meta property="og:image" content="https://starforgetools.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voxel Forge 1.0.3 released | Starforge">
+<meta name="twitter:description" content="Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.">
+<meta name="twitter:image" content="https://starforgetools.github.io/img/share.jpg">
+<link rel="icon" href="../img/emblem_64.png">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+/* The original Starforge site's palette (archive_v1): dark by default, a
+   light theme, Auto follows the system; the viewer's choice is remembered. */
+:root{
+  --bg:#07121F; --surface:#0D1B2A; --surface-2:#12283C; --line:#1E3A54;
+  --text:#EAF2FA; --muted:#8AA6BF; --dim:#5B7691;
+  --accent:#16A9E6; --accent-ink:#04121d; --hot:#FF4A4A;
+  --grid:rgba(30,58,84,.45); --shadow:0 22px 60px -28px rgba(0,0,0,.75);
+  --tile:#EEF4FA; --shot:#C9CDD2;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#F7F9FB; --line:#D7DEE5;
+  --text:#18212B; --muted:#536170; --dim:#8494A2;
+  --accent:#0E7CC0; --accent-ink:#FFFFFF; --hot:#E23838;
+  --grid:rgba(150,170,188,.28); --shadow:0 12px 30px -18px rgba(20,40,60,.22); --tile:#F1F5F9;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme]){
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#F7F9FB; --line:#D7DEE5;
+  --text:#18212B; --muted:#536170; --dim:#8494A2;
+  --accent:#0E7CC0; --accent-ink:#FFFFFF; --hot:#E23838;
+  --grid:rgba(150,170,188,.28); --shadow:0 12px 30px -18px rgba(20,40,60,.22); --tile:#F1F5F9;
+}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+             linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand img{width:44px;height:44px;border-radius:10px}
+header.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
+header.top nav a:hover{color:var(--text)}
+.themes{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip{font:11px var(--mono);letter-spacing:.03em;color:var(--dim);background:none;border:0;cursor:pointer;padding:5px 9px;border-radius:999px}
+.chip[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent)}
+.eyebrow{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.intro{padding:52px 0 10px}
+.intro h1{margin:16px 0 10px;font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.022em;line-height:1.05}
+.intro p{margin:0;color:var(--muted);max-width:58ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding:30px 0 56px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card .shot{aspect-ratio:2/1;background:var(--shot);overflow:hidden;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover}
+.card .head{display:flex;align-items:flex-end;gap:12px;padding:0 18px;height:30px}
+.tile{display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);border-radius:14px;flex:0 0 auto}
+.card .tile{width:60px;height:60px;margin-top:-34px}
+.tile img{width:76%;height:76%}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:10px 18px 18px;flex:1}
+.cat{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.card h2 a{color:var(--text);text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.card .foot{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.meta{font:13px var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.card .foot .btn{margin-left:auto}
+.btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 14.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.97);box-shadow:inset 0 0 0 999px rgba(0,0,0,.1)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+.ext-hero{padding:26px 0 8px}
+.back{display:inline-block;margin-bottom:22px;font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.ext-hero .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.big-tile{width:116px;height:116px;border-radius:26px}
+.ext-hero h1{margin:10px 0 8px;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.022em;line-height:1.05}
+.ext-hero .lead{margin:0;color:var(--muted);max-width:62ch}
+.ext-hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.note{font-size:13px;color:var(--dim)}
+.gallery{padding:26px 0 0}
+.gallery .main{background:var(--shot);border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:2/1}
+.gallery .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 128px;padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;aspect-ratio:2/1;overflow:hidden;opacity:.65}
+.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding-bottom:30px}
+.glance{position:sticky;top:86px;margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.glance h2{margin:0 0 8px;font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;text-align:right}
+.glance ol{padding-left:20px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.glance ol li{margin:4px 0}
+section.doc{padding:4px 0 6px;max-width:740px}
+section.doc h2{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:36px 0 8px}
+section.doc h3{font-size:16.5px;margin:22px 0 6px}
+section.doc ul,section.doc ol{padding-left:22px;margin:6px 0}
+section.doc li{margin:3px 0}
+.film{position:relative;display:block;margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.film img{width:100%;height:100%;object-fit:cover}
+.film .play{position:absolute;right:16px;bottom:14px;width:60px;height:60px;border-radius:50%;background:var(--accent)}
+.film .play::after{content:"";position:absolute;left:24px;top:18px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--accent-ink)}
+.film .yt{position:absolute;left:14px;bottom:12px;font:600 12px var(--mono);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:6px}
+ul.news{list-style:none;padding:0;margin:18px 0 48px}
+ul.news li{padding:14px 0;border-bottom:1px solid var(--line)}
+ul.news a{font-weight:700;font-size:17px}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font-size:13.5px;color:var(--dim);background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer a{color:var(--muted)}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.glance{position:static}.big-tile{width:88px;height:88px;border-radius:20px}}
+@media (max-width:640px){header.top nav a{display:none}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../img/emblem_128.png" alt="">Starforge</a>
+<nav><a href="../index.html">Extensions</a><a href="../news/index.html">News</a><a href="https://github.com/starforgetools/starforge-extensions/releases">Downloads</a><a href="https://github.com/starforgetools">GitHub</a>
+<span class="themes" role="group" aria-label="Theme"><button class="chip" data-t="auto">Auto</button><button class="chip" data-t="dark">Dark</button><button class="chip" data-t="light">Light</button></span></nav>
+</div></header>
+<div class="wrap"><div class="ext-hero"><a class="back" href="index.html">&larr; News</a>
+<span class="eyebrow">2026-12-05</span><h1>Voxel Forge 1.0.3 released</h1><p class="lead">Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.</p>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.3/vxf_voxel_forge_v1.0.3.rbz">Download 1.0.3</a><a class="btn ghost" href="../ext/voxel_forge.html">About Voxel Forge</a></div></div></div>
+<main class="wrap"><section class="doc"><h2>What changed</h2><ul>
+<li>New extension icon: a cube breaking into small cubes, in place of the old picture of a block figure.</li>
+</ul><a class="film" href="https://youtu.be/AIN3fZWHNug"><img src="../media/voxel_forge_promo.webp" alt="Voxel Forge" loading="lazy"><span class="play"></span><span class="yt">YouTube</span></a></section></main>
+<footer><div class="wrap">
+<span>&copy; 2026 Starforge. Extensions for SketchUp.</span>
+<a href="https://extensions.sketchup.com/developer/8f5069f6-9f86-4857-9271-1949bb718d78">Extension Warehouse</a><a href="https://github.com/starforgetools">GitHub</a><a href="https://www.youtube.com/@starforgetools">YouTube</a><a href="https://www.linkedin.com/company/starforgetools">LinkedIn</a><a href="https://www.facebook.com/starforgetools">Facebook</a>
+<span>Not affiliated with Trimble Inc.</span>
+</div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  function paint(){document.querySelectorAll('.chip').forEach(function(c){
+    c.setAttribute('aria-pressed',String(c.dataset.t===(root.dataset.theme||'auto')));});}
+  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
+    var t=c.dataset.t;
+    if(t==='auto') delete root.dataset.theme; else root.dataset.theme=t;
+    try{ if(t==='auto') localStorage.removeItem('sf-theme'); else localStorage.setItem('sf-theme',t); }catch(e){}
+    paint();};});
+  paint();
+})();
+</script>
+</body></html>
