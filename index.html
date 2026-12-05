@@ -58,8 +58,20 @@ header.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
 header.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}
 header.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
 header.top nav a:hover{color:var(--text)}
-.themes{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.chip{font:11px var(--mono);letter-spacing:.03em;color:var(--dim);background:none;border:0;cursor:pointer;padding:5px 9px;border-radius:999px}
+[hidden]{display:none!important}
+form.order{display:grid;gap:16px;max-width:620px;margin:8px 0 60px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+form.order label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--text)}
+form.order label b{font-weight:600}
+form.order label span{font-weight:400;color:var(--dim)}
+form.order input,form.order textarea{font:15px var(--sans);color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+form.order textarea{min-height:150px;resize:vertical}
+form.order input:focus,form.order textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+form.order .btn{justify-self:start}
+.order-done{max-width:620px;margin:8px 0 60px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.order-done h2{margin:0 0 6px}
+header.top nav a[aria-current="page"]{color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent);padding:6px 0}
+.themes{display:inline-flex;gap:1px;padding:2px;margin-left:14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);opacity:.8}
+.chip{font:9.5px var(--mono);letter-spacing:.03em;color:var(--dim);background:none;border:0;cursor:pointer;padding:3px 7px;border-radius:999px}
 .chip[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent)}
 .eyebrow{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:9px}
 .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
@@ -135,12 +147,13 @@ footer a{color:var(--muted)}
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="img/emblem_128.png" alt="">Starforge</a>
-<nav><a href="index.html">Extensions</a><a href="news/index.html">News</a><a href="https://github.com/starforgetools/starforge-extensions/releases">Downloads</a><a href="https://github.com/starforgetools">GitHub</a>
+<nav><a href="index.html" aria-current="page">Extensions</a><a href="custom/index.html">Order an extension</a>
 <span class="themes" role="group" aria-label="Theme"><button class="chip" data-t="auto">Auto</button><button class="chip" data-t="dark">Dark</button><button class="chip" data-t="light">Light</button></span></nav>
 </div></header>
 <div class="wrap"><div class="intro"><span class="eyebrow">Starforge for SketchUp</span>
 <h1>Extensions for SketchUp</h1>
-<p>Seven tools for everyday modeling. Pick one, download the .rbz and install it from SketchUp's Extension Manager.</p></div></div>
+<p>Seven tools for everyday modeling. Pick one, download the .rbz and install it from SketchUp's Extension Manager.</p>
+<p class="note" style="margin-top:10px">Need an extension for your own work? <a href="custom/index.html">Order an extension</a></p></div></div>
 <main class="wrap"><div class="grid"><article class="card">
 <div class="shot"><img src="img/model_doctor/00_card.webp" alt="" loading="lazy" width="640" height="320"></div>
 <div class="head"><span class="tile"><img src="img/model_doctor/icon.png" alt="" width="45" height="45"></span><span class="cat">Cleanup</span></div>
@@ -201,8 +214,8 @@ footer a{color:var(--muted)}
 <div class="body">
 <h2><a href="ext/voxel_forge.html">Voxel Forge</a></h2>
 <p>Build with textured blocks on a 3D grid: walls, brushes, examples, and an explorer to walk through it.</p>
-<div class="foot"><span class="meta">v1.0.3</span>
-<a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.3/vxf_voxel_forge_v1.0.3.rbz" download>Download</a></div>
+<div class="foot"><span class="meta">v1.0.4</span>
+<a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.4/vxf_voxel_forge_v1.0.4.rbz" download>Download</a></div>
 </div></article></div></main>
 <footer><div class="wrap">
 <span>&copy; 2026 Starforge. Extensions for SketchUp.</span>
