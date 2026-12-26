@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Annotation Pro for SketchUp | Starforge">
 <meta name="twitter:description" content="Dimensions, revision clouds, notes and stamps, without leaving the model.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/annotation_pro/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Annotation Pro", "description": "Complete annotation toolkit for SketchUp: smart dimensions, dimension styles, revision clouds, stamps, notes, and export.", "url": "https://starforgetools.github.io/ext/annotation_pro.html", "image": "https://starforgetools.github.io/img/annotation_pro/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.6", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/anp-v1.0.6/anp_annotation_pro_v1.0.6.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Annotation Pro", "description": "Complete annotation toolkit for SketchUp: smart dimensions, dimension styles, revision clouds, stamps, notes, export.", "url": "https://starforgetools.github.io/ext/annotation_pro.html", "image": "https://starforgetools.github.io/img/annotation_pro/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.7", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/anp-v1.0.7/anp_annotation_pro_v1.0.7.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -153,8 +153,8 @@ footer a{color:var(--muted)}
 <div class="wrap"><div class="ext-hero">
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/annotation_pro/icon.png" alt="Annotation Pro emblem" width="87" height="87"></span>
-<div><span class="eyebrow">Documentation</span><h1>Annotation Pro</h1><p class="lead">Complete annotation toolkit for SketchUp: smart dimensions, dimension styles, revision clouds, stamps, notes, and export.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/anp-v1.0.6/anp_annotation_pro_v1.0.6.rbz" download>Download Annotation Pro 1.0.6</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/7875f7b3-f188-4c2d-9ed4-a1f634f0920f/annotation-pro">Extension Warehouse page</a>
+<div><span class="eyebrow">Documentation</span><h1>Annotation Pro</h1><p class="lead">Complete annotation toolkit for SketchUp: smart dimensions, dimension styles, revision clouds, stamps, notes, export.</p></div></div>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/anp-v1.0.7/anp_annotation_pro_v1.0.7.rbz" download>Download Annotation Pro 1.0.7</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/7875f7b3-f188-4c2d-9ed4-a1f634f0920f/annotation-pro">Extension Warehouse page</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -200,14 +200,20 @@ footer a{color:var(--muted)}
 </ul>
 <h3>🔧 Toolbar</h3>
 <p>5 buttons: Dimension, Cloud, Note, Stamp, Panel.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
-<li>Fixed: stamp, markup and status values from the model are escaped where the panel puts them into HTML attributes</li>
+<section class="doc" id="new"><h2>New in v1.0.7</h2><ul>
+<li>The Add Note box starts with the room name and area when the floor has a name, and remembers the fields you typed last</li>
+<li>Notes can carry fields: {name}, {tag}, {material}, {area}; with Room Calculator also {room}, {room_number}, {room_area}, {room_use}, {zone}. Markup &gt; Refresh Live Notes rewrites them.</li>
+<li>Fixed: dimensions no longer keep their first number when the model changes.</li>
+<li>Fixed: Clear All Annotations also clears dimensions inside groups.</li>
+<li>Fixed: after reopening a model, the panel finds, zooms to and deletes its markups again; a cloud deleted by hand leaves the list.</li>
+<li>Fixed: New Revision, Delete preset and Style from Selection did nothing; a second Align used old positions.</li>
+<li>Style cards list only what a style changes. One undo step per action.</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.6</dd></div>
+<div><dt>Version</dt><dd>1.0.7</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>

@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Smart Selection Toolkit for SketchUp | Starforge">
 <meta name="twitter:description" content="Select by what things are: material, tag, name, size or direction, and save selections.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/smart_selection/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Smart Selection Toolkit", "description": "Select entities by property: material, tag, type, size, orientation. Save selection sets. Grow/shrink selection by connectivity.", "url": "https://starforgetools.github.io/ext/smart_selection.html", "image": "https://starforgetools.github.io/img/smart_selection/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.5", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/sst-v1.0.5/sst_smart_selection_v1.0.5.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Smart Selection Toolkit", "description": "Select entities by property: material, tag, type, size, orientation. Save selection sets. Grow/shrink selection by connectivity.", "url": "https://starforgetools.github.io/ext/smart_selection.html", "image": "https://starforgetools.github.io/img/smart_selection/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.6", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/sst-v1.0.6/sst_smart_selection_v1.0.6.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/smart_selection/icon.png" alt="Smart Selection Toolkit emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Selection</span><h1>Smart Selection Toolkit</h1><p class="lead">Select entities by property: material, tag, type, size, orientation. Save selection sets. Grow/shrink selection by connectivity.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/sst-v1.0.5/sst_smart_selection_v1.0.5.rbz" download>Download Smart Selection Toolkit 1.0.5</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/sst-v1.0.6/sst_smart_selection_v1.0.6.rbz" download>Download Smart Selection Toolkit 1.0.6</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -168,8 +168,8 @@ footer a{color:var(--muted)}
 <li><strong>Select by material</strong>: pick a material, all entities with it get selected</li>
 <li><strong>Select by tag</strong>: quickly select everything on a specific tag</li>
 <li><strong>Select by type</strong>: faces, edges, groups, or components</li>
-<li><strong>Select by size</strong>: area, volume, face count</li>
-<li><strong>Select by orientation</strong>: horizontal, vertical, or angled faces</li>
+<li><strong>Select by size</strong>: face area, volume, face count</li>
+<li><strong>Select by orientation</strong>: faces pointing up, down, north, south, east or west</li>
 </ul>
 <h3>🔍 Smart Tools</h3>
 <ul>
@@ -193,22 +193,31 @@ footer a{color:var(--muted)}
 </ul>
 <h3>🕐 Selection History</h3>
 <ul>
-<li>Navigate selection history</li>
-<li>Recall previous selections</li>
+<li>Keep the current selection with Save Current</li>
+<li>Recall any of the last 10</li>
+</ul>
+<h3>With Room Calculator</h3>
+<ul>
+<li>Click a floor to select its walls, doors and windows</li>
 </ul>
 <h3>🔧 Toolbar</h3>
 <p>7 buttons: Select by Material, Select by Tag, Select Similar, Grow, Shrink, Invert, Panel.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.5</h2><ul>
-<li>Fixed: the version the extension reports (bug reports) said 1.0.3 while the extension was 1.0.4; both say the same now</li>
-<li>Fixed: material, tag and name filters typed or read from the model are escaped where the panel shows them, so a name can never break out of the page's markup</li>
-<li>Buttons in the panel no longer change colour when the cursor passes over them, which read as a flicker; pressing one now shades it briefly instead, and keyboard focus shows a ring</li>
-<li>The toolbar comes back where the user left it, or hidden if they closed it, instead of being shown again on every start</li>
+<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
+<li>New, with Room Calculator: select the floor, walls, doors and windows of a room</li>
+<li>Selections leave out hidden objects and tags that are off, as Select All does</li>
+<li>Select by Material finds paint inside groups and on back faces; its list holds only materials in use</li>
+<li>Select Similar tells painted groups apart and takes numbered copies (Wall, Wall#1) together</li>
+<li>Shrink keeps the middle of a patch of faces instead of dropping everything</li>
+<li>The area filter is for faces only; Max area no longer takes every edge</li>
+<li>Deleting a selection set asks first; loading a set says how many objects are still there</li>
+<li>The panel follows New, Open and Undo; every button says what it did</li>
+<li>Fixed: the toolbar's material and tag lists could select the whole model; Esc ends Pick a room</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.5</dd></div>
+<div><dt>Version</dt><dd>1.0.6</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>

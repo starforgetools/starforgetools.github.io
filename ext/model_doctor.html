@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Model Doctor for SketchUp | Starforge">
 <meta name="twitter:description" content="Looks for common problems in a model, shows you where, and fixes what is safe to fix.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/model_doctor/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Model Doctor", "description": "Scan, repair, and optimize your SketchUp models. Detects 19 kinds of geometry and organisation issues (reversed faces, stray edges, holes, non-manifold geometry, thin walls, duplicate faces, and more), shows you where each one is, and fixes the safe ones in one click.", "url": "https://starforgetools.github.io/ext/model_doctor.html", "image": "https://starforgetools.github.io/img/model_doctor/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.6", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/mdr-v1.0.6/mdr_model_doctor_v1.0.6.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Model Doctor", "description": "Scan, repair, and optimize your SketchUp models. Detects 19 kinds of geometry and organisation issues (reversed faces, stray edges, holes, non-manifold geometry, thin walls, duplicate faces, and more), shows you where each one is, and fixes the safe ones in one click.", "url": "https://starforgetools.github.io/ext/model_doctor.html", "image": "https://starforgetools.github.io/img/model_doctor/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.7", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/mdr-v1.0.7/mdr_model_doctor_v1.0.7.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/model_doctor/icon.png" alt="Model Doctor emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Cleanup</span><h1>Model Doctor</h1><p class="lead">Scan, repair, and optimize your SketchUp models. Detects 19 kinds of geometry and organisation issues (reversed faces, stray edges, holes, non-manifold geometry, thin walls, duplicate faces, and more), shows you where each one is, and fixes the safe ones in one click.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/mdr-v1.0.6/mdr_model_doctor_v1.0.6.rbz" download>Download Model Doctor 1.0.6</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/1bf57abb-632f-4a8a-b41f-852c511baa2f/model-doctor">Extension Warehouse page</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/mdr-v1.0.7/mdr_model_doctor_v1.0.7.rbz" download>Download Model Doctor 1.0.7</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/1bf57abb-632f-4a8a-b41f-852c511baa2f/model-doctor">Extension Warehouse page</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -169,10 +169,11 @@ footer a{color:var(--muted)}
 <li>Loose lines</li>
 <li>Reversed faces</li>
 <li>Overlapping surfaces</li>
+<li>Tiny pieces</li>
 <li>Extra lines on flat surfaces</li>
-<li>Unused items</li>
 <li>Geometry on wrong tags</li>
 </ul>
+<p>Quick Fix never removes unused items: Purge Unused... lists what goes and asks first.</p>
 <h3>19 Checkers</h3>
 <p>Issues organized by consequence:</p>
 <ul>
@@ -192,14 +193,21 @@ footer a{color:var(--muted)}
 </ul>
 <h3>Toolbar</h3>
 <p>4 buttons: Real-time Checking (on/off), Scan, Quick Fix, Open Panel. Scan and Quick Fix work whether real-time checking is on or off.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
-<li>Fixed: the model title and component names are escaped in the exported schedule, and checker names and severities in the panel</li>
+<section class="doc" id="new"><h2>New in v1.0.7</h2><ul>
+<li>Purge Unused is its own button: it lists what goes and asks first. Quick Fix and Fix All never remove unused items</li>
+<li>Doors and windows made by Parametric Components, and notes, stamps and revision clouds made by Annotation Pro, are no longer reported</li>
+<li>Fixed: the non-manifold fix could take a wall of the box instead of the fin and leave a hole</li>
+<li>Fixed: deleting a tiny face left its edges behind as loose lines</li>
+<li>Fixed: Fix All on a card with nothing to fix made an empty undo step</li>
+<li>The AI tools work only inside the group or component you have open; their results show in the status bar and the panel, not in a box</li>
+<li>After a scan the panel opens on a tab with something it can fix, and says what each fix removed</li>
+<li>Status bar and help texts use the same words as the panel</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.6</dd></div>
+<div><dt>Version</dt><dd>1.0.7</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>

@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Voxel Forge for SketchUp | Starforge">
 <meta name="twitter:description" content="Build with textured blocks on a 3D grid: walls, brushes, examples, and an explorer to walk through it.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/voxel_forge/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Voxel Forge", "description": "Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.", "url": "https://starforgetools.github.io/ext/voxel_forge.html", "image": "https://starforgetools.github.io/img/voxel_forge/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.5", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.5/vxf_voxel_forge_v1.0.5.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Voxel Forge", "description": "Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.", "url": "https://starforgetools.github.io/ext/voxel_forge.html", "image": "https://starforgetools.github.io/img/voxel_forge/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.6", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.6/vxf_voxel_forge_v1.0.6.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/voxel_forge/icon.png" alt="Voxel Forge emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Modeling</span><h1>Voxel Forge</h1><p class="lead">Build with textured blocks on a 3D grid. 135 off-world blocks in ten tabs, brushes that build walls and spheres in one go, animated lakes and magma, a small explorer you can walk through your build, and 18 ready-made examples.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.5/vxf_voxel_forge_v1.0.5.rbz" download>Download Voxel Forge 1.0.5</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/vxf-v1.0.6/vxf_voxel_forge_v1.0.6.rbz" download>Download Voxel Forge 1.0.6</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -198,15 +198,21 @@ footer a{color:var(--muted)}
 <li>Voxelize: turn an existing SketchUp model into blocks.</li>
 </ul>
 <p>Tested on Windows with SketchUp 2026.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.5</h2><ul>
-<li>The explorer walks: each step carries it smoothly to the next block, up and down steps too, with its legs and arms swinging, instead of jumping there at once.</li>
-<li>A step taken in the air carries through the jump, so the explorer jumps onto a box in an arc instead of climbing it like a stair.</li>
+<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
+<li>Fixed: the explorer's laser breaks only Voxel Forge blocks, creatures and plants; it could erase your own groups and components.</li>
+<li>Fixed: Esc leaves the Build, Erase, Paint, brush and spawn tools.</li>
+<li>Fixed: Box Clear removes the hidden blocks inside the box too, and no longer the blocks above it; Clear World also removes creatures and plants.</li>
+<li>Fixed: Paint from the right-click menu keeps the shape and facing; a Hatch keeps both of its cells.</li>
+<li>Fixed: answering Cancel to a terrain question left the block counter frozen.</li>
+<li>Fixed: Voxelize with "Hide original" is one Undo step; Ctrl+Z while the explorer is out no longer undoes the step before it.</li>
+<li>The Ghost preview setting works; the help page lists the current blocks and menu.</li>
+<li>The panel says when a model has blocks from an older version and upgrades them with one button.</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.5</dd></div>
+<div><dt>Version</dt><dd>1.0.6</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>

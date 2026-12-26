@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Boolean Wizard for SketchUp | Starforge">
 <meta name="twitter:description" content="Merge, Cut, Overlap, Trim and Slice solids, two clicks each, with a live preview.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/boolean_wizard/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Boolean Wizard", "description": "Guided boolean operations for SketchUp. Merge, Cut, Overlap, Trim, and Slice solids with automatic validation, repair, and live preview.", "url": "https://starforgetools.github.io/ext/boolean_wizard.html", "image": "https://starforgetools.github.io/img/boolean_wizard/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.6", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/bwz-v1.0.6/bwz_boolean_wizard_v1.0.6.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Boolean Wizard", "description": "Guided boolean operations for SketchUp. Merge, Cut, Overlap, Trim, and Slice solids with automatic validation, repair, and live preview.", "url": "https://starforgetools.github.io/ext/boolean_wizard.html", "image": "https://starforgetools.github.io/img/boolean_wizard/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.7", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/bwz-v1.0.7/bwz_boolean_wizard_v1.0.7.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/boolean_wizard/icon.png" alt="Boolean Wizard emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Modeling</span><h1>Boolean Wizard</h1><p class="lead">Guided boolean operations for SketchUp. Merge, Cut, Overlap, Trim, and Slice solids with automatic validation, repair, and live preview.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/bwz-v1.0.6/bwz_boolean_wizard_v1.0.6.rbz" download>Download Boolean Wizard 1.0.6</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/7baf3535-7150-4508-9018-c8d7a2a1356f/boolean-wizard">Extension Warehouse page</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/bwz-v1.0.7/bwz_boolean_wizard_v1.0.7.rbz" download>Download Boolean Wizard 1.0.7</a><a class="btn ghost" href="https://extensions.sketchup.com/extension/7baf3535-7150-4508-9018-c8d7a2a1356f/boolean-wizard">Extension Warehouse page</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -180,14 +180,15 @@ footer a{color:var(--muted)}
 </ul>
 <p><strong>Panel</strong> with operation selector, validation status, and repair controls.</p>
 <p>5-button toolbar: Merge, Cut, Overlap, Trim, Slice. Panel accessible from Extensions menu.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.6</h2><ul>
-<li>The panel escapes quotes in names as well, so a name can never break out of the page's markup</li>
+<section class="doc" id="new"><h2>New in v1.0.7</h2><ul>
+<li>Two objects that do not touch are left as they were, with a plain message. A Cut of a wall by a door standing apart used to erase the door and say it was complete</li>
+<li>The option "Keep original materials and tags" is now "Change the first object in place": materials and tags were kept either way, so the old name described nothing. What the option does is keep the object itself (attributes, ID, a component stays a component); its tooltip says so</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.6</dd></div>
+<div><dt>Version</dt><dd>1.0.7</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>

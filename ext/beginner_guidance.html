@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Beginner Guidance for SketchUp | Starforge">
 <meta name="twitter:description" content="Learn SketchUp by building: a house from scratch, step by step, with tips as you work.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/beginner_guidance/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Beginner Guidance", "description": "Real-time guidance for SketchUp beginners, tool suggestions, animated previews, and step-by-step interactive tutorials.", "url": "https://starforgetools.github.io/ext/beginner_guidance.html", "image": "https://starforgetools.github.io/img/beginner_guidance/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.1.0", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/bgs-v1.1.0/bgs_beginner_guidance_v1.1.0.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Beginner Guidance", "description": "Real-time guidance for SketchUp beginners, tool suggestions, animated previews, and step-by-step interactive tutorials.", "url": "https://starforgetools.github.io/ext/beginner_guidance.html", "image": "https://starforgetools.github.io/img/beginner_guidance/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.1.1", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/bgs-v1.1.1/bgs_beginner_guidance_v1.1.1.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/beginner_guidance/icon.png" alt="Beginner Guidance emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Learning</span><h1>Beginner Guidance</h1><p class="lead">Real-time guidance for SketchUp beginners, tool suggestions, animated previews, and step-by-step interactive tutorials.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/bgs-v1.1.0/bgs_beginner_guidance_v1.1.0.rbz" download>Download Beginner Guidance 1.1.0</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/bgs-v1.1.1/bgs_beginner_guidance_v1.1.1.rbz" download>Download Beginner Guidance 1.1.1</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -198,22 +198,25 @@ footer a{color:var(--muted)}
 </ol>
 <h3>📍 Menu Location</h3>
 <p>Extensions &gt; Beginner Guidance</p></section>
-<section class="doc" id="new"><h2>New in v1.1.0</h2><ul>
-<li>New: House from Scratch, a course in three chapters: build the house, paint it, present it. Each chapter ends with a Continue button to the next</li>
-<li>New: Paint the House and Present the House (dimensions, a label, a section plane, scenes), on the house from Build a House. Started from the menu after Build a House, they work on the house the user built</li>
-<li>Build a House ends offering Paint your house, and Paint offers Present your house; the offer goes away by itself after a minute</li>
-<li>Every tutorial step names the keyboard shortcut of its tool (press R), and praises using it</li>
-<li>Build a House: the door and window are pushed out 50 mm instead of deleted, and the roof matches the one the steps describe</li>
-<li>A tutorial whose space is taken asks first: start in a new model, or not at all</li>
-<li>Fixed: several steps passed without the work being done, or failed after it was; each step now reads the geometry</li>
-<li>Buttons in the panel no longer change colour when the cursor passes over them, which read as a flicker; pressing one now shades it briefly instead, and keyboard focus shows a ring</li>
-<li>The toolbar comes back where the user left it, or hidden if they closed it, instead of being shown again on every start</li>
+<section class="doc" id="new"><h2>New in v1.1.1</h2><ul>
+<li>Fixed: tips showed only their title in the status bar; the sentence that says what to do is shown again</li>
+<li>Fixed: a lesson started right after another lost its first step text (the old lesson's timer cleared the new one)</li>
+<li>Fixed: answering No to the "new model?" question stopped the lesson already running; it keeps running now</li>
+<li>Fixed: Learn SketchUp Basics erased the user's own drawing outside its area; it now works only in its own area and asks first when something sits at the origin</li>
+<li>Fixed: the House from Scratch course no longer replaces the user's own geometry when it resumes; chapters ask like the menu does</li>
+<li>Fixed: Paint and Present from the menu ask before replacing a house found in the model</li>
+<li>Fixed: Build a Pipe no longer adds a needless undo step when the inner circle is already right; the House and demo builders are one undo step each</li>
+<li>Fixed: Group All in a lesson groups only the lesson's own drawing</li>
+<li>Fixed: Free Practice table stopped at the first leg when the leg was drawn at the corner of the top</li>
+<li>Fixed: the Move, Scale and Rotate steps of Learn SketchUp Basics were not recognised when the model had other geometry</li>
+<li>Fixed: tool chips are hidden while the Pan tool is active</li>
+<li>The Help page names the menu entries as they are</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.1.0</dd></div>
+<div><dt>Version</dt><dd>1.1.1</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>
