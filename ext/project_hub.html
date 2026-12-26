@@ -14,7 +14,7 @@
 <meta name="twitter:title" content="Project Hub for SketchUp | Starforge">
 <meta name="twitter:description" content="Construction phases, design options and references for a whole project, in one panel.">
 <meta name="twitter:image" content="https://starforgetools.github.io/img/project_hub/share.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Project Hub", "description": "Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.", "url": "https://starforgetools.github.io/ext/project_hub.html", "image": "https://starforgetools.github.io/img/project_hub/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.7", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.7/phb_project_hub_v1.0.7.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Project Hub", "description": "Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.", "url": "https://starforgetools.github.io/ext/project_hub.html", "image": "https://starforgetools.github.io/img/project_hub/share.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "SketchUp extension", "operatingSystem": "Windows", "softwareVersion": "1.0.8", "softwareRequirements": "SketchUp 2024, 2025, 2026", "downloadUrl": "https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.8/phb_project_hub_v1.0.8.rbz", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Starforge", "url": "https://starforgetools.github.io"}}</script>
 <link rel="icon" href="../img/emblem_64.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem('sf-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -154,7 +154,7 @@ footer a{color:var(--muted)}
 <a class="back" href="../index.html">&larr; All extensions</a>
 <div class="row"><span class="tile big-tile"><img src="../img/project_hub/icon.png" alt="Project Hub emblem" width="87" height="87"></span>
 <div><span class="eyebrow">Project</span><h1>Project Hub</h1><p class="lead">Project management for SketchUp: construction phasing with timeline, design options comparison, and external reference (XREF) management.</p></div></div>
-<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.7/phb_project_hub_v1.0.7.rbz" download>Download Project Hub 1.0.7</a>
+<div class="actions"><a class="btn" href="https://github.com/starforgetools/starforge-extensions/releases/download/phb-v1.0.8/phb_project_hub_v1.0.8.rbz" download>Download Project Hub 1.0.8</a>
 <span class="note">.rbz, signed and encrypted by SketchUp's Developer Center</span></div>
 </div></div>
 <main class="wrap">
@@ -204,20 +204,14 @@ footer a{color:var(--muted)}
 </ul>
 <h3>🔧 Toolbar</h3>
 <p>4 buttons: Phase View, Toggle Option, Reload References, Panel.</p></section>
-<section class="doc" id="new"><h2>New in v1.0.7</h2><ul>
-<li>Fixed: the counts on the Home tab did not follow Assign Existing, Assign New or Ctrl+Z, so the buttons looked dead; the panel now says what each one did, or what to select first</li>
-<li>Fixed: Duplicate Option did nothing (an error in the background); it now makes a copy of the option, shows it and hides the others</li>
-<li>Fixed: Delete Set, Finalize and Remove selected references asked through a box that does not open in the panel, so the buttons did nothing; they now ask in a SketchUp box, and Delete Option asks too</li>
-<li>One action is one Ctrl+Z: attach or reload a reference, the timeline step and date, importing a schedule, batch reference actions, convert paths, remove a reference (some of these took two to four undo steps)</li>
-<li>A failed action undoes its own changes instead of leaving half of them</li>
-<li>Opening, creating or saving a model changes nothing in it; the work is done when you open the panel</li>
-<li>The total cost line of the schedule is built without HTML; status messages no longer end in two dots</li>
+<section class="doc" id="new"><h2>New in v1.0.8</h2><ul>
+<li>Auto-reload of references is off until you turn it on: opening a model whose source file changed no longer changes that model. The panel marks the reference as modified and you click Reload.</li>
 </ul>
 <p><a href="https://github.com/starforgetools/starforge-extensions/releases">All versions</a></p></section>
 </div>
 <aside class="glance"><h2>At a glance</h2>
 <dl class="facts">
-<div><dt>Version</dt><dd>1.0.7</dd></div>
+<div><dt>Version</dt><dd>1.0.8</dd></div>
 <div><dt>SketchUp</dt><dd>SketchUp 2024, 2025, 2026</dd></div>
 <div><dt>System</dt><dd>Windows</dd></div>
 <div><dt>Price</dt><dd><strong>Free</strong></dd></div>
